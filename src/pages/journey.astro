@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import { ordered } from '../lib/ordered';
 import { sortedExperience } from '../lib/experience';
 import Base from '../layouts/Base.astro';
@@ -9,9 +8,9 @@ import Panel from '../components/Panel.astro';
 import Timeline from '../components/Timeline.astro';
 import { site } from '../data/site';
 import { range } from '../lib/dates';
-import { paperHref } from '../lib/publications';
+import { logEntries } from '../lib/log';
 
-const log = (await getCollection('log')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const log = await logEntries();
 const logYears = [...new Set(log.map((l) => l.data.date.slice(0, 4)))].map((year) => ({
   year,
   items: log.filter((l) => l.data.date.startsWith(year)),
@@ -37,7 +36,7 @@ const experience = await sortedExperience();
             <div class="log-year">
               <h3>{y.year}</h3>
               <ul>
-                {y.items.map((n) => <li><span class="m">{n.data.date.slice(5)}</span>{n.data.paper ? <a href={paperHref(n.data.paper)}>{n.data.text}</a> : <span>{n.data.text}</span>}</li>)}
+                {y.items.map((n) => <li><span class="m">{n.data.date.slice(5)}</span>{n.href ? <a href={n.href}>{n.data.text}</a> : <span>{n.data.text}</span>}</li>)}
               </ul>
             </div>
           ))}
@@ -48,7 +47,7 @@ const experience = await sortedExperience();
         <Panel title="Education" meta={education.length} class="edu">
           <div class="entries">
             {education.map((e) => (
-              <div class="entry">
+              <div class="entry" id={e.id}>
                 <div class="who">
                   <Image src={e.data.logo} alt="" width={80} class="logo" />
                   <div>
@@ -69,7 +68,7 @@ const experience = await sortedExperience();
         <Panel title="Experience" meta={experience.length} class="exp">
           <div class="entries">
             {experience.map((x) => (
-              <div class="entry row">
+              <div class="entry row" id={x.id}>
                 <Image src={x.data.logo} alt="" width={80} class="logo" />
                 <div class="grow">
                   <div class="name org">{x.data.org}</div>
@@ -105,6 +104,8 @@ const experience = await sortedExperience();
   .facts dt, .facts dd { margin: 0; }
   .entry.row { display: flex; gap: 16px; }
   .who { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
+  .entry { scroll-margin-top: 24px; }
+  .entry:target { outline: 1px solid var(--accent); outline-offset: 6px; box-shadow: 4px 4px 0 var(--tint); }
   .logo { width: 40px; height: 40px; object-fit: contain; flex: 0 0 auto; }
   .grow { flex: 1 1 auto; min-width: 0; }
   .name { font-weight: 500; }

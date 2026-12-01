@@ -25,7 +25,7 @@ const skills = await ordered('skills');
                   <p class="group-head"><span>{g.label}</span><span class="muted">{g.items.length}</span></p>
                   <div class="tiles">
                     {g.items.map((a) => (
-                      <div class="tile">
+                      <div class="tile" id={a.id}>
                         <p class="t"><span>{a.data.title}</span><span class="muted y">{a.data.year}</span></p>
                         <p class="d muted">{a.data.detail}</p>
                       </div>
@@ -115,6 +115,8 @@ const skills = await ordered('skills');
   .group-head.skill { border-left: 0; padding-left: 0; color: var(--accent-text); }
   .tiles { display: flex; flex-direction: column; gap: 8px; }
   .tile { background: var(--bg); border: 1px solid var(--line); border-left: 2px solid var(--sky); padding: 12px 16px; transition: border-color .15s, transform .15s; }
+  .tile { scroll-margin-top: 24px; }
+  .tile:target { border-color: var(--accent); box-shadow: 4px 4px 0 var(--tint); }
   .tile:hover { border-color: var(--accent); transform: translateY(-2px); }
   .t { margin: 0; display: flex; justify-content: space-between; gap: 12px; font-weight: 500; line-height: 1.5; }
   .y { font-weight: 400; font-size: 13px; }
