@@ -1,6 +1,7 @@
 # News log: acceptances, publications and milestones only (no preprint announcements).
 # Newest first. `date` is YYYY-MM. The home page shows the latest four.
 
+- { id: aaai-27, date: 2026-11, text: Paper accepted to AAAI 2027., highlight: AAAI 2027 }
 - { id: iccad-26, date: 2026-07, text: Paper accepted to ICCAD 2026., highlight: ICCAD 2026 }
 - { id: ta-ics46, date: 2026-01, text: Started as Graduate Teaching Assistant for ICS 46 at UC Irvine., short: Started as Graduate TA for ICS 46. }
 - { id: access-26, date: 2026-01, text: Paper published in IEEE Access. }

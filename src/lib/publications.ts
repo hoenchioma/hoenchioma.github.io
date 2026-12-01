@@ -11,6 +11,7 @@ type Status = z.infer<typeof StatusSchema>;
 const OverrideSchema = z
   .object({
     hide: z.boolean().optional(),
+    announced: z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/).optional(),
     mergeInto: z.string().optional(),
     title: z.string().optional(),
     authors: z.array(z.string()).min(1).optional(),
@@ -59,6 +60,8 @@ export interface Publication {
   tags: string[];
   summary?: string;
   note?: string;
+  /** When it was accepted or published (else its own date); ranks it for "Recent". */
+  announced: string;
 }
 
 const parsed = OverridesSchema.safeParse(parse(overridesRaw));
@@ -130,6 +133,7 @@ function build(): Publication[] {
         tags: o.tags ?? [],
         summary: o.summary,
         note: o.note,
+        announced: o.announced ?? p.date ?? `${year}`,
       };
     })
     .sort((a, b) => b.year - a.year || b.date.localeCompare(a.date));
@@ -144,11 +148,15 @@ export function venueLabel(p: Pick<Publication, 'venue' | 'status'>) {
   return p.venue;
 }
 
-/** Papers for the home page: the newest ones plus the most cited ones (no repeats). */
+/** Papers for the home page: the most recent (accepted or published work before preprints,
+ *  then by when it was announced), then the most cited (no repeats). */
 export function selected() {
   const nRecent = overrides.selected?.recent ?? 2;
   const nCited = overrides.selected?.mostCited ?? 2;
-  const recent = publications.slice(0, nRecent);
+  const isOut = (p: Publication) => p.status === 'published' || p.status === 'accepted';
+  const recent = [...publications]
+    .sort((a, b) => Number(isOut(b)) - Number(isOut(a)) || b.announced.localeCompare(a.announced))
+    .slice(0, nRecent);
   const cited = [...publications]
     .filter((p) => !recent.includes(p) && p.citations > 0)
     .sort((a, b) => b.citations - a.citations)
