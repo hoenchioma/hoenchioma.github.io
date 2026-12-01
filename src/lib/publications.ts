@@ -167,6 +167,12 @@ export function selected() {
   ];
 }
 
+/** Link to a paper on the Research page; fails the build if the id isn't a shown paper. */
+export function paperHref(id: string) {
+  if (!publications.some((p) => p.id === id)) throw new Error(`Unknown paper id "${id}" (see src/data/log.yaml)`);
+  return `/research/#${id}`;
+}
+
 export const allTags = [...new Set(publications.flatMap((p) => p.tags))];
 
 /** Splits an author list around your name so it can be highlighted. */

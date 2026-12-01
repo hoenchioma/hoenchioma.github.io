@@ -9,6 +9,7 @@ import Panel from '../components/Panel.astro';
 import Timeline from '../components/Timeline.astro';
 import { site } from '../data/site';
 import { range } from '../lib/dates';
+import { paperHref } from '../lib/publications';
 
 const log = (await getCollection('log')).sort((a, b) => b.data.date.localeCompare(a.data.date));
 const logYears = [...new Set(log.map((l) => l.data.date.slice(0, 4)))].map((year) => ({
@@ -36,7 +37,7 @@ const experience = await sortedExperience();
             <div class="log-year">
               <h3>{y.year}</h3>
               <ul>
-                {y.items.map((n) => <li><span class="m">{n.data.date.slice(5)}</span><span>{n.data.text}</span></li>)}
+                {y.items.map((n) => <li><span class="m">{n.data.date.slice(5)}</span>{n.data.paper ? <a href={paperHref(n.data.paper)}>{n.data.text}</a> : <span>{n.data.text}</span>}</li>)}
               </ul>
             </div>
           ))}

@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import Panel from '../components/Panel.astro';
 import Timeline from '../components/Timeline.astro';
 import { site } from '../data/site';
-import { selected, publications, venueLabel } from '../lib/publications';
+import { selected, publications, venueLabel, paperHref } from '../lib/publications';
 import { dotted } from '../lib/dates';
 import { groups } from '../lib/achievements';
 import { ordered } from '../lib/ordered';
@@ -39,7 +39,7 @@ const art = (await ordered('art')).filter((a) => a.data.home).slice(0, 5);
         <Panel title="Log" more={{ href: '/journey/#log', label: 'Full log' }} class="log">
           <ul class="dashed-list news">
             {log.map((n) => (
-              <li><span class="date">{dotted(n.data.date)}</span><span>{n.data.short ?? n.data.text}</span></li>
+              <li><span class="date">{dotted(n.data.date)}</span>{n.data.paper ? <a href={paperHref(n.data.paper)}>{n.data.short ?? n.data.text}</a> : <span>{n.data.short ?? n.data.text}</span>}</li>
             ))}
           </ul>
         </Panel>

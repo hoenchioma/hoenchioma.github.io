@@ -49,6 +49,8 @@ const log = defineCollection({
     text: z.string(),
     short: z.string().optional(),
     highlight: z.string().optional(),
+    /** Publication id (as in publications.overrides.yaml); the entry links to that paper. */
+    paper: z.string().optional(),
   }),
 });
 
