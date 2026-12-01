@@ -62,6 +62,8 @@ papers:
 
   8155fb0cc3e22cb03ea881067a52393e9d40806e:   # HopFormer
     authors: [Sanggeon Yun, Raheeb Hassan, Ryozo Masukawa, SungHeon Jeong, Mahdi Imani, Mohsen Imani]
+    venue: AAAI 2027
+    status: accepted
     tags: [Graphs]
     summary: A graph Transformer that injects structure only through head-specific n-hop sparse attention, with no positional encodings and cost linear in mask sparsity.
 
