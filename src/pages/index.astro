@@ -49,7 +49,7 @@ const art = (await ordered('art')).filter((a) => a.data.home).slice(0, 5);
               <a class="card" href={`/research/#${p.id}`}>
                 <div class="card-head">
                   <span>■ {venueLabel(p)} · {p.year}</span>
-                  <span class:list={['pill', p.badge === 'Recent' ? 'pill-recent' : 'pill-cited']}>{p.badge}</span>
+                  <span class:list={['pill', { Featured: 'pill-featured', Recent: 'pill-recent', 'Most cited': 'pill-cited' }[p.badge]]}>{p.badge}</span>
                 </div>
                 <p class="pub-title">{p.title}</p>
               </a>
