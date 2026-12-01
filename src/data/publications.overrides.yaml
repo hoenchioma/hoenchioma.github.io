@@ -29,6 +29,8 @@ selected:
 # Fields (all optional):
 #   hide: true            drop the paper
 #   featured: true        pin to the home page's Selected research (takes a Recent slot)
+#   announced: YYYY-MM    when it was accepted or published; the home page's "Recent"
+#                         picks rank by this (otherwise by the paper's own date)
 #   mergeInto: <id>       fold a duplicate record (e.g. its arXiv preprint) into another
 #                         paper: citations are added up, the duplicate is not shown
 #   title, venue, year    replace fetched values
@@ -53,6 +55,7 @@ papers:
   d45362a8569b93f1911e9becd4f30f7b830a05c2:   # Qubit-Efficient Quantum Search
     venue: ICCAD 2026
     status: accepted
+    announced: 2026-07
     tags: [HDC / VSA]
     summary: Encodes hypervectors in O(log D) qubits for quantum hypervector decomposition, using up to 2,000x fewer qubits while keeping the quadratic search speedup.
 
@@ -65,7 +68,7 @@ papers:
     authors: [Sanggeon Yun, Raheeb Hassan, Ryozo Masukawa, SungHeon Jeong, Mahdi Imani, Mohsen Imani]
     venue: AAAI 2027
     status: accepted
-    featured: true
+    announced: 2026-11
     tags: [Graphs]
     summary: A graph Transformer that injects structure only through head-specific n-hop sparse attention, with no positional encodings and cost linear in mask sparsity.
 

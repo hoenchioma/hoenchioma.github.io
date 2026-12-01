@@ -12,6 +12,7 @@ const OverrideSchema = z
   .object({
     hide: z.boolean().optional(),
     featured: z.boolean().optional(),
+    announced: z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/).optional(),
     mergeInto: z.string().optional(),
     title: z.string().optional(),
     authors: z.array(z.string()).min(1).optional(),
@@ -61,6 +62,8 @@ export interface Publication {
   summary?: string;
   note?: string;
   featured: boolean;
+  /** When it was accepted or published (else its own date); ranks it for "Recent". */
+  announced: string;
 }
 
 const parsed = OverridesSchema.safeParse(parse(overridesRaw));
@@ -133,6 +136,7 @@ function build(): Publication[] {
         summary: o.summary,
         note: o.note,
         featured: ('featured' in o && o.featured) || false,
+        announced: o.announced ?? p.date ?? `${year}`,
       };
     })
     .sort((a, b) => b.year - a.year || b.date.localeCompare(a.date));
@@ -147,13 +151,17 @@ export function venueLabel(p: Pick<Publication, 'venue' | 'status'>) {
   return p.venue;
 }
 
-/** Papers for the home page: featured ones, then the newest, then the most cited (no repeats).
+/** Papers for the home page: featured ones, then the most recently announced (accepted or
+ *  published, else posted), then the most cited (no repeats).
  *  Featured papers take "recent" slots, so the total stays the same. */
 export function selected() {
   const nRecent = overrides.selected?.recent ?? 2;
   const nCited = overrides.selected?.mostCited ?? 2;
   const featured = publications.filter((p) => p.featured);
-  const recent = publications.filter((p) => !p.featured).slice(0, Math.max(0, nRecent - featured.length));
+  const recent = publications
+    .filter((p) => !p.featured)
+    .sort((a, b) => b.announced.localeCompare(a.announced))
+    .slice(0, Math.max(0, nRecent - featured.length));
   const shown = new Set([...featured, ...recent]);
   const cited = [...publications]
     .filter((p) => !shown.has(p) && p.citations > 0)
