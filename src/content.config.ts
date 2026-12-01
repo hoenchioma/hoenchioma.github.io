@@ -49,6 +49,11 @@ const log = defineCollection({
     text: z.string(),
     short: z.string().optional(),
     highlight: z.string().optional(),
+    /** What the entry links to: a paper (publication id), or an education, experience or achievement id. */
+    paper: z.string().optional(),
+    education: z.string().optional(),
+    experience: z.string().optional(),
+    achievement: z.string().optional(),
   }),
 });
 
