@@ -11,7 +11,6 @@ type Status = z.infer<typeof StatusSchema>;
 const OverrideSchema = z
   .object({
     hide: z.boolean().optional(),
-    featured: z.boolean().optional(),
     announced: z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/).optional(),
     mergeInto: z.string().optional(),
     title: z.string().optional(),
@@ -27,7 +26,7 @@ const OverrideSchema = z
   .strict();
 
 // A paper that Semantic Scholar doesn't have (e.g. a submission with no preprint yet).
-const ManualSchema = OverrideSchema.omit({ hide: true, mergeInto: true, featured: true })
+const ManualSchema = OverrideSchema.omit({ hide: true, mergeInto: true })
   .extend({
     title: z.string(),
     authors: z.array(z.string()).min(1),
@@ -61,7 +60,6 @@ export interface Publication {
   tags: string[];
   summary?: string;
   note?: string;
-  featured: boolean;
   /** When it was accepted or published (else its own date); ranks it for "Recent". */
   announced: string;
 }
@@ -135,7 +133,6 @@ function build(): Publication[] {
         tags: o.tags ?? [],
         summary: o.summary,
         note: o.note,
-        featured: ('featured' in o && o.featured) || false,
         announced: o.announced ?? p.date ?? `${year}`,
       };
     })
@@ -151,24 +148,20 @@ export function venueLabel(p: Pick<Publication, 'venue' | 'status'>) {
   return p.venue;
 }
 
-/** Papers for the home page: featured ones, then the most recently announced (accepted or
- *  published, else posted), then the most cited (no repeats).
- *  Featured papers take "recent" slots, so the total stays the same. */
+/** Papers for the home page: the most recent (accepted or published work before preprints,
+ *  then by when it was announced), then the most cited (no repeats). */
 export function selected() {
   const nRecent = overrides.selected?.recent ?? 2;
   const nCited = overrides.selected?.mostCited ?? 2;
-  const featured = publications.filter((p) => p.featured);
-  const recent = publications
-    .filter((p) => !p.featured)
-    .sort((a, b) => b.announced.localeCompare(a.announced))
-    .slice(0, Math.max(0, nRecent - featured.length));
-  const shown = new Set([...featured, ...recent]);
+  const isOut = (p: Publication) => p.status === 'published' || p.status === 'accepted';
+  const recent = [...publications]
+    .sort((a, b) => Number(isOut(b)) - Number(isOut(a)) || b.announced.localeCompare(a.announced))
+    .slice(0, nRecent);
   const cited = [...publications]
-    .filter((p) => !shown.has(p) && p.citations > 0)
+    .filter((p) => !recent.includes(p) && p.citations > 0)
     .sort((a, b) => b.citations - a.citations)
     .slice(0, nCited);
   return [
-    ...featured.map((p) => ({ ...p, badge: 'Featured' as const })),
     ...recent.map((p) => ({ ...p, badge: 'Recent' as const })),
     ...cited.map((p) => ({ ...p, badge: 'Most cited' as const })),
   ];

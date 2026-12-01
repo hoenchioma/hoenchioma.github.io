@@ -28,9 +28,9 @@ selected:
 # Per-paper curation, keyed by Semantic Scholar paper id.
 # Fields (all optional):
 #   hide: true            drop the paper
-#   featured: true        pin to the home page's Selected research (takes a Recent slot)
 #   announced: YYYY-MM    when it was accepted or published; the home page's "Recent"
-#                         picks rank by this (otherwise by the paper's own date)
+#                         picks put accepted/published work first, then rank by this
+#                         (otherwise by the paper's own date)
 #   mergeInto: <id>       fold a duplicate record (e.g. its arXiv preprint) into another
 #                         paper: citations are added up, the duplicate is not shown
 #   title, venue, year    replace fetched values
