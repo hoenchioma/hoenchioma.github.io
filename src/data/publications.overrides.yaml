@@ -111,3 +111,13 @@ manual:
     status: under-review
     tags: [Robustness]
     summary: Recovers corrupted floating-point neural network weights at test time by learning in low-dimensional seeded subspaces, keeping models accurate over long deployments.
+
+  hdnn:
+    title: "Hyperdimensional Neural Networks: Bridging Hyperdimensional Computing and Deep Neural Networks for Joint Bit-Flip Robustness and Performance Scaling"
+    authors: [Sanggeon Yun, Ryozo Masukawa, Hyunwoo Oh, SungHeon Jeong, Raheeb Hassan, Pietro Mercati, Mahdi Imani, Nathaniel D. Bastian, Mohsen Imani]
+    year: 2026
+    venue: AAAI 2027
+    status: accepted
+    announced: 2026-11
+    tags: [HDC / VSA, Robustness]
+    summary: Bridges hyperdimensional computing and deep neural networks so models scale in performance while staying robust to bit flips.
