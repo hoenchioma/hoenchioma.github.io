@@ -36,7 +36,7 @@ const experience = await sortedExperience();
             <div class="log-year">
               <h3>{y.year}</h3>
               <ul>
-                {y.items.map((n) => <li><span class="m">{n.data.date.slice(5)}</span>{n.href ? <a href={n.href}>{n.data.text}</a> : <span>{n.data.text}</span>}</li>)}
+                {y.items.map((n) => <li><span class="m">{n.data.date.slice(5)}</span><span>{n.parts.map((p) => (p.href ? <a href={p.href}>{p.text}</a> : p.text))}</span></li>)}
               </ul>
             </div>
           ))}

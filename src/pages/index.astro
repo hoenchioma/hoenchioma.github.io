@@ -39,7 +39,7 @@ const art = (await ordered('art')).filter((a) => a.data.home).slice(0, 5);
         <Panel title="Log" more={{ href: '/journey/#log', label: 'Full log' }} class="log">
           <ul class="dashed-list news">
             {log.map((n) => (
-              <li><span class="date">{dotted(n.data.date)}</span>{n.href ? <a href={n.href}>{n.data.short ?? n.data.text}</a> : <span>{n.data.short ?? n.data.text}</span>}</li>
+              <li><span class="date">{dotted(n.data.date)}</span><span>{n.shortParts.map((p) => (p.href ? <a href={p.href}>{p.text}</a> : p.text))}</span></li>
             ))}
           </ul>
         </Panel>
