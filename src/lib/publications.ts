@@ -71,6 +71,8 @@ if (!parsed.success) {
 export const overrides = parsed.data;
 export const me = overrides.me;
 
+const statusRank: Record<Status, number> = { accepted: 0, published: 0, 'under-review': 1, preprint: 2 };
+
 function build(): Publication[] {
   const curated = Object.fromEntries(Object.entries(overrides.papers ?? {}).map(([k, v]) => [k, v ?? {}]));
   const fixName = (n: string) => overrides.authorNames?.[n] ?? n;
@@ -136,7 +138,15 @@ function build(): Publication[] {
         announced: o.announced ?? p.date ?? `${year}`,
       };
     })
-    .sort((a, b) => b.year - a.year || b.date.localeCompare(a.date));
+    // Newest year first; within a year, accepted and published work first (most recently
+    // announced on top), then under review, then preprints, each newest first.
+    .sort(
+      (a, b) =>
+        b.year - a.year ||
+        statusRank[a.status] - statusRank[b.status] ||
+        b.announced.localeCompare(a.announced) ||
+        b.date.localeCompare(a.date),
+    );
 }
 
 export const publications = build();
