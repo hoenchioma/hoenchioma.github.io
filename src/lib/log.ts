@@ -15,14 +15,14 @@ async function resolve(entry: string, kind: Kind, id: string): Promise<string> {
 
 export interface Segment { text: string; href?: string }
 
-/** Splits text with inline links like "[HopFormer](paper:<id>)" into linked and plain parts. */
+/** Splits text with inline links like "[HopFormer](paper:<id>)" or "[BUET](https://…)" into linked and plain parts. */
 async function segments(entry: string, text: string): Promise<Segment[]> {
   const out: Segment[] = [];
-  const re = /\[([^\]]+)\]\((paper|education|experience|achievement):([^)]+)\)/g;
+  const re = /\[([^\]]+)\]\((?:(paper|education|experience|achievement):([^)\s]+)|(https:\/\/[^)\s]+))\)/g;
   let last = 0;
   for (const m of text.matchAll(re)) {
     if (m.index > last) out.push({ text: text.slice(last, m.index) });
-    out.push({ text: m[1], href: await resolve(entry, m[2] as Kind, m[3]) });
+    out.push({ text: m[1], href: m[4] ?? (await resolve(entry, m[2] as Kind, m[3])) });
     last = m.index + m[0].length;
   }
   if (last < text.length) out.push({ text: text.slice(last) });
