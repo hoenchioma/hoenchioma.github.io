@@ -13,15 +13,6 @@ async function resolve(entry: string, kind: Kind, id: string): Promise<string> {
   return `${pages[kind]}#${id}`;
 }
 
-/** Where a whole log entry links: its paper, education, experience or achievement. */
-export async function logHref(n: CollectionEntry<'log'>): Promise<string | undefined> {
-  for (const kind of ['paper', 'education', 'experience', 'achievement'] as const) {
-    const id = n.data[kind];
-    if (id) return resolve(n.id, kind, id);
-  }
-  return undefined;
-}
-
 export interface Segment { text: string; href?: string }
 
 /** Splits text with inline links like "[HopFormer](paper:<id>)" into linked and plain parts. */
@@ -38,18 +29,15 @@ async function segments(entry: string, text: string): Promise<Segment[]> {
   return out;
 }
 
-/** Log entries, newest first. Each has `parts` (full text) and `shortParts` (home page text):
- *  inline links where the text has them, otherwise the whole text linked to the entry's target. */
+/** Log entries, newest first, with `parts` (full text) and `shortParts` (home page text)
+ *  split into plain text and inline links. */
 export async function logEntries() {
   const log = (await getCollection('log')).sort((a, b) => b.data.date.localeCompare(a.data.date));
   return Promise.all(
-    log.map(async (n) => {
-      const href = await logHref(n);
-      const build = async (text: string) => {
-        const parts = await segments(n.id, text);
-        return parts.some((p) => p.href) ? parts : [{ text, href }];
-      };
-      return { ...n, parts: await build(n.data.text), shortParts: await build(n.data.short ?? n.data.text) };
-    }),
+    log.map(async (n) => ({
+      ...n,
+      parts: await segments(n.id, n.data.text),
+      shortParts: await segments(n.id, n.data.short ?? n.data.text),
+    })),
   );
 }
