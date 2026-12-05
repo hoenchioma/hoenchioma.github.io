@@ -3,9 +3,10 @@
 # Link each entry to what it's about with one of: `paper` (a publication id from
 # publications.overrides.yaml), `education`, `experience` or `achievement` (an id from
 # education.yaml, experience.yaml or achievements.yaml). Unknown ids fail the build.
+# To link several things in one entry, put inline links in the text instead, e.g.
+#   "[HopFormer](paper:<id>) and [HNN](paper:<id>) papers accepted to AAAI 2027."
 
-- { id: aaai-27-hdnn, date: 2026-11, text: HNN paper accepted to AAAI 2027., highlight: AAAI 2027, paper: hdnn }
-- { id: aaai-27, date: 2026-11, text: HopFormer paper accepted to AAAI 2027., highlight: AAAI 2027, paper: 8155fb0cc3e22cb03ea881067a52393e9d40806e }
+- { id: aaai-27, date: 2026-11, text: "[HopFormer](paper:8155fb0cc3e22cb03ea881067a52393e9d40806e) and [HNN](paper:hdnn) papers accepted to AAAI 2027.", highlight: AAAI 2027 }
 - { id: iccad-26, date: 2026-07, text: Quantum HDC paper accepted to ICCAD 2026., highlight: ICCAD 2026, paper: d45362a8569b93f1911e9becd4f30f7b830a05c2 }
 - { id: ta-ics46, date: 2026-01, text: Started as Graduate Teaching Assistant for ICS 46 at UC Irvine., short: Started as Graduate TA for ICS 46., experience: uci-ta }
 - { id: access-26, date: 2026-01, text: Multimodal GNN fusion paper published in IEEE Access., paper: 94e17e4feae354874138df737a45743a7574d6ae }
