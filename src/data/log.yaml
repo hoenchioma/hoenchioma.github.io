@@ -13,7 +13,7 @@
 - { id: phd-start, date: 2025-09, text: "Started [PhD](education:uci-phd) at [UC Irvine](https://uci.edu/)." }
 - { id: left-therap, date: 2025-08, text: "Left [Therap Services](experience:therap)." }
 - { id: access-24, date: 2024-11, text: "[RL combinatorial optimization](paper:9771abe8f1988c91e5866b4fa06779ad9a9941aa) paper published in [IEEE Access](https://ieeeaccess.ieee.org/)." }
-- { id: buet-talk, date: 2024-05, text: "Presented a [Therap](experience:therap) session at [BUET](https://www.buet.ac.bd/)." }
+- { id: buet-talk, date: 2024-05, text: "Presented at a [Therap](experience:therap) session at [BUET](https://www.buet.ac.bd/)." }
 - { id: mle-promo, date: 2024-04, text: "Promoted to [ML Engineer](experience:therap) at Therap Services." }
 - { id: apin-24, date: 2024-03, text: "[DePAint](paper:4de4f5dc4b00a886632cf97218c6cf118c2cb86c) paper published in [Springer Applied Intelligence](https://link.springer.com/journal/10489)." }
 - { id: therap-join, date: 2023-02, text: "Joined [Therap Services](experience:therap) as an Associate ML Engineer." }
